@@ -1,0 +1,17 @@
+{
+  "repository_name": "MagTrack-Uno",
+  "visibility": "public",
+  "documentation_language": "English",
+  "release_tag": "v1.0.0",
+  "description": "Real-time 2D magnetic position tracking using Arduino Uno, four analog Hall-effect sensors, calibration-based position estimation and adaptive EMA filtering.",
+  "topics": [
+    "arduino",
+    "hall-effect",
+    "magnetic-tracking",
+    "python",
+    "embedded-systems",
+    "signal-processing"
+  ],
+  "publication_status": "Local candidate only; MIT consent from both developers not yet verified",
+  "license_file_added": false
+}

@@ -1,0 +1,71 @@
+{
+  "source_selection": "Latest available V4 runtime; exact physically submitted source hash unavailable",
+  "files": [
+    {
+      "source_relative_path": "MagTrack_Uno_V4/app.py",
+      "publication_path": "app.py",
+      "sha256": "9195351a06473b17b75bdde4babf26b1ff1ee10957c9d3bb88bb6327fb28a0cd",
+      "unchanged": true
+    },
+    {
+      "source_relative_path": "MagTrack_Uno_V4/magtrack.py",
+      "publication_path": "magtrack.py",
+      "sha256": "a6bb9de592c3912ee3056057a713b178cada7bdbd98df2e843e782bd623331e9",
+      "unchanged": true
+    },
+    {
+      "source_relative_path": "MagTrack_Uno_V4/temporal_tracker.py",
+      "publication_path": "temporal_tracker.py",
+      "sha256": "2516da96e787127435717755ac902eac4064000ac05b85d0cfb31486127a5684",
+      "unchanged": true
+    },
+    {
+      "source_relative_path": "MagTrack_Uno_V4/requirements.txt",
+      "publication_path": "requirements.txt",
+      "sha256": "95fdad543f34e4a191cd17219e1a73b4ab4b0b5ad9806a25c3b49e7b48ab8ca0",
+      "unchanged": true
+    },
+    {
+      "source_relative_path": "MagTrack_Uno_V4/arduino/magnetic_tracker_uno/magnetic_tracker_uno.ino",
+      "publication_path": "firmware/magnetic_tracker_uno/magnetic_tracker_uno.ino",
+      "sha256": "36ba00def77240f0a3345e18e64bb183d617cead8e628c7e1af95baac1a2b5b0",
+      "unchanged": true
+    },
+    {
+      "source_relative_path": "MagTrack_Uno_V4/calibration_final.json",
+      "publication_path": "data/calibration/calibration_final.json",
+      "sha256": "b5c76b4b799cc80fcde506991423855b4684169d012acea6ad835b272fc06de2",
+      "unchanged": true
+    },
+    {
+      "source_relative_path": "MagTrack_Uno_V4_backup_liveopt_20261207/calibration_5x5_new.json",
+      "publication_path": "data/calibration/report_5x5.json",
+      "sha256": "6bc75a10c81e8bc659d33f65b54fbeafb70112d8d6704e06a0610505bf5db074",
+      "unchanged": true
+    },
+    {
+      "source_relative_path": "MagTrack_Uno_V3/calibration_5x5.json",
+      "publication_path": "data/calibration/regression_5x5.json",
+      "sha256": "9529070a4716a4e6a01a483fe2acb47f1c9cd7bf3f19f40033c5d570c73be263",
+      "unchanged": true
+    },
+    {
+      "source_relative_path": "MagTrack_Uno_V4_backup_liveopt_20261207/test02_static.csv",
+      "publication_path": "data/experiments/test02_static.csv",
+      "sha256": "2d3fae701ab9ab126a25e71038a750b1efcd6b8f02b833957302d4e1aa12401b",
+      "unchanged": true
+    },
+    {
+      "source_relative_path": "MagTrack_Uno_V4_backup_liveopt_20261207/test04_new_static.csv",
+      "publication_path": "data/experiments/test04_new_static.csv",
+      "sha256": "3ee8a63717cf92f22b44088b9c5894c5dc33e39049a5114add7437332dc1a3d9",
+      "unchanged": true
+    },
+    {
+      "source_relative_path": "MagTrack_Uno_V4/tests/test06_live_optimized.csv",
+      "publication_path": "data/experiments/test06_live_optimized.csv",
+      "sha256": "c99cf04db11579d2014cdc35fb4b6c51fee379c1d6b0da14976f022895db4a07",
+      "unchanged": true
+    }
+  ]
+}
