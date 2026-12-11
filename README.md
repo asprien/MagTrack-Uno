@@ -2,43 +2,26 @@
 
 Real-time 2D magnetic position tracking using Arduino Uno, four analog Hall-effect sensors, calibration-based position estimation and adaptive EMA filtering.
 
-Developed at **Bursa Technical University, Electrical and Electronics Engineering**, for **EEM0207 — Electromagnetic Fields**. The completed university project was submitted with its physical prototype. This repository packages the final available V4 software as **v1.0.0**.
+Developed at **Bursa Technical University, Electrical and Electronics Engineering**, for **EEM0207 — Electromagnetic Fields**. The submitted V4 software is preserved from the initial **v1.0.0** release.
 
 ![The actual MagTrack Uno prototype: Arduino Uno, breadboard and wooden tracking plate](assets/prototype.png)
 
-The system demonstrates magnetic field sensing and empirical position estimation on a small planar surface. It is an educational prototype: calibration-point agreement, stationary stability and free-motion jump reduction do **not** establish submillimetre accuracy across the workspace.
+An educational prototype for magnetic sensing and empirical planar position estimation. Calibration-point agreement and smoother output do **not** establish submillimetre workspace accuracy.
 
 ## Architecture and operating principle
 
-```text
-Permanent magnet moving on a fixed-height wooden surface
-                         |
-                  Four SS49E sensors
-                         |
-                 Arduino Uno A0–A3
-          10-bit ADC, 8-sample channel averaging
-                         |
-             USB serial: 115200 baud, ~50 Hz
-                         |
-             Python: baseline subtraction
-                         |
-           Calibrated, normalized 3-neighbor KNN
-                         |
-        Confidence checks + temporal continuity + EMA
-                         |
-               Tkinter live view / CSV log
-```
+![Magnetic field to Hall sensors, Uno acquisition, Python KNN, continuity and EMA, live view and CSV](assets/diagrams/architecture.svg)
 
-The Hall effect produces a transverse voltage when current flows through a material in a perpendicular magnetic field. The analog SS49E sensors respond to the local field component along their sensitive axes. Their voltages also contain an offset; the software subtracts a magnet-free baseline to obtain four signed `delta_adc` values. The Uno sends measurements only; position estimation and filtering run on the computer.
+The Hall effect produces a transverse voltage when current flows through a material in a perpendicular magnetic field. Each SS49E senses the local field along its sensitive axis. Python subtracts a magnet-free baseline to obtain four signed `delta_adc` values, then estimates and filters the position. The Uno only acquires and transmits measurements.
 
-The firmware discards the first ADC conversion after switching channels and averages eight subsequent conversions. It schedules one four-channel frame every 20 ms. These are nominal acquisition settings, not measured end-to-end latency. Startup header and data format:
+The firmware discards the first conversion after switching ADC channels, averages eight subsequent conversions and schedules a four-channel frame every 20 ms. These are nominal settings, not measured end-to-end latency. Serial format:
 
 ```text
 #MAGTRACK_V1,ms,S1,S2,S3,S4
 12340,488,494,491,492
 ```
 
-The firmware's `V1` protocol label is independent of the V4 Python source lineage and the repository release number.
+`V1` identifies the serial protocol, independently of the software release.
 
 ## Hardware and wiring
 
@@ -51,7 +34,7 @@ The firmware's `V1` protocol label is independent of the V4 Python source lineag
 | Wooden plate | 100 × 100 mm, 4 mm thick; fixes the working surface |
 | Breadboard, jumper wires, USB data cable | Interconnection and computer link |
 
-Top view: origin at plate center, **+X right, +Y up**. The four sensors form a 40 × 40 mm square. The calibration centers span 80 × 80 mm; the plate edges are at ±50 mm.
+Coordinates use a centered top view: **+X right, +Y up**. Sensor spacing is 40 mm; calibration spans ±40 mm on a plate extending to ±50 mm.
 
 | Sensor | Uno analog input | X (mm) | Y (mm) | Physical position |
 | --- | --- | ---: | ---: | --- |
@@ -60,7 +43,9 @@ Top view: origin at plate center, **+X right, +Y up**. The four sensors form a 4
 | S3 | A2 | −20 | −20 | Lower left |
 | S4 | A3 | +20 | −20 | Lower right |
 
-Connect every sensor's supply to **5 V**, ground to **GND**, and output to its assigned analog input. Place one decoupling capacitor across each sensor's supply. Check the exact SS49E package pinout against the datasheet for the purchased part before powering it; lead order should not be inferred from this photograph. The plate thickness is not a measurement of the magnet-to-sensor gap; that gap is unspecified in the supplied calibration files.
+![Logical wiring: S1 to A0, S2 to A1, S3 to A2, S4 to A3; shared 5 V and GND; one 150 nF capacitor across each sensor supply](assets/diagrams/wiring.svg)
+
+C1–C4 connect across each sensor’s VCC–GND supply; repeated **5 V/GND** labels are shared nets. Firmware and existing wiring notes confirm the connections; the report confirms four **150 nF** capacitors. Check the actual SS49E package pinout before powering it. The magnet gap is unspecified.
 
 ## Build and upload the Arduino firmware
 
@@ -76,11 +61,11 @@ arduino-cli board list
 arduino-cli upload --fqbn arduino:avr:uno --port /dev/ttyACM0 firmware/magnetic_tracker_uno
 ```
 
-Replace `/dev/ttyACM0` with the detected port, for example `/dev/ttyUSB0` or `COM3`. Close other serial monitors before opening the Python application. Compilation was verified with Arduino CLI 1.6.0 and Arduino AVR Boards 1.8.8; upload was not attempted during publication preparation.
+Replace `/dev/ttyACM0` with the detected port (`/dev/ttyUSB0` or `COM3`, for example). Close other serial monitors before running Python.
 
 ## Python setup
 
-Use **Python 3.10 or newer**. The serial connection needs `pyserial`; algorithms, offline tests and analysis otherwise use the standard library. The GUI needs Tkinter and a graphical desktop. On Debian/Ubuntu, install `python3-venv` and `python3-tk` if they are missing.
+Use **Python 3.10+**, `pyserial` for serial access, and Tkinter with a graphical desktop for the GUI. Offline algorithms and tests use the standard library. Debian/Ubuntu may need `python3-venv` and `python3-tk`.
 
 Run commands from the repository root:
 
@@ -91,7 +76,7 @@ python -m pip install -r requirements.txt
 python app.py --help
 ```
 
-On Windows, activate with `.venv\Scripts\Activate.ps1` in PowerShell, use `python`, and substitute the correct `COM` port. The original application prompts and interface remain in Turkish; the documentation is in English. English summaries of the commands are given below.
+Windows: activate with `.venv\Scripts\Activate.ps1` and use your `COM` port. Original prompts/UI remain in Turkish; this documentation is English.
 
 | Command | Purpose |
 | --- | --- |
@@ -104,13 +89,14 @@ On Windows, activate with `.venv\Scripts\Activate.ps1` in PowerShell, use `pytho
 
 ## 25-point calibration
 
-Keep the magnet height, pole facing the sensors, sensor mounting and nearby magnetic environment fixed. A different magnet or geometry requires a new calibration. The bundled files are records and test fixtures, not universal sensor settings.
+![100 by 100 mm plate, four sensors at plus or minus 20 mm, and 25 numbered calibration centers at 20 mm spacing](assets/diagrams/plate-calibration.svg)
 
-1. Upload the firmware and run the connection check with the magnet initially at least 20–30 cm away. Move it near S1, S2, S3 and S4 when prompted and verify the expected channel responds.
-2. Run the calibration command. The wizard first captures the magnet-free mean and channel noise, then visits 25 positions in reading order: left to right, **top row first**.
-3. Use X/Y values `−40, −20, 0, +20, +40` mm, spaced 20 mm apart. Point 1 is `(−40,+40)`, point 13 is `(0,0)`, and point 25 is `(+40,−40)`. Sensor centers are points 7, 9, 17 and 19.
-4. Center the magnet on each marked location at the same height. Press Enter to capture, then Enter to accept, `r` to retry or `q` to cancel. Resolve weak-signal, saturation and channel/orientation warnings before proceeding.
-5. Run the four-center audit and independently validate positions that were **not** used for calibration. Calibration replay alone does not measure off-grid accuracy.
+Keep magnet height, polarity, mounting and magnetic surroundings fixed. Changing the magnet or geometry requires recalibration; bundled profiles are setup-specific.
+
+1. Upload firmware; run `check` with the magnet initially 20–30 cm away, then verify S1–S4 responses when prompted.
+2. Run `calibrate`. After the magnet-free baseline/noise capture, follow the numbered diagram: left to right, **top row first**, at X/Y = `−40, −20, 0, +20, +40` mm.
+3. Center the magnet at each location without changing height. Enter captures/accepts; `r` retries; `q` cancels. Resolve weak-signal, saturation and orientation warnings.
+4. Run the four-center `audit`, then `validate` at **unused** reference locations to assess off-grid accuracy.
 
 ```bash
 python app.py check --port /dev/ttyACM0
@@ -121,19 +107,25 @@ python app.py validate --port /dev/ttyACM0 --calibration calibration_local.json 
   --output validation_local.csv
 ```
 
-If the physical magnet-to-sensor gap is known, record it with `--height-mm`; no value is inferred from the plate thickness. Local calibration and output files are ignored by Git.
+Record a known magnet-to-sensor gap with `--height-mm`; plate thickness is not that gap. Git ignores local calibration/output files.
 
 ## Position estimation and adaptive EMA
 
-The estimator subtracts the stored baseline and normalizes each channel by its calibration range (minimum scale: 8 ADC). It compares the resulting four-dimensional signed signature with the recorded signatures. The default **KNN uses three neighbors**, normalized Euclidean distance `d`, and weights `1 / max(d, 0.0025)^1.5`. Exact signature matches return the recorded coordinate; other matches give weighted interpolation.
+After baseline subtraction, each channel is normalized by its calibration range (minimum: 8 ADC). **Three-neighbor KNN** compares signed signatures using Euclidean distance `d` and weights `1 / max(d, 0.0025)^1.5`; exact matches return stored coordinates.
 
 A signal gate `max(6 ADC, 5 × maximum baseline noise standard deviation)` rejects weak signals. Rail-level values (≤2 or ≥1021 ADC) and signatures too far from calibration are rejected. `confidence` and `uncertainty_mm` describe signature ambiguity; the latter is **neither a statistical confidence interval nor a bound on real position error**. The estimator cannot extrapolate beyond the calibrated region.
 
-Live mode enables the existing continuity tracker. It uses recent motion and ADC changes to hold ambiguous branch switches with low confidence and limit abrupt steps. Its motion-adaptive EMA follows `filtered = previous + alpha × (accepted − previous)`. At nominal 20 ms cadence, stationary gains are 0.20 for high confidence and 0.10 for low confidence; supported motion uses larger gains (0.80 for high confidence, 0.48–0.78 for low confidence), adjusted for frame timing. A five-sample median is selectable with `--filter median`. The standalone tracker also retains its earlier time-constant EMA configuration for offline regression comparisons.
+Live continuity tracking holds ambiguous branch switches with low confidence and limits abrupt steps. EMA uses `filtered = previous + alpha × (accepted − previous)`. At nominal 20 ms cadence, high/low-confidence stationary gains are 0.20/0.10; supported motion uses 0.80 or 0.48–0.78, adjusted for timing. Select a five-sample median with `--filter median`.
 
-Initial acquisition requires two consistent valid frames. Missing measurements can hold the last position with low confidence for less than 160 ms, then clear it. A serial pause over 500 ms hides the marker and restarts the live baseline process. These heuristics improve continuity; they cannot recover unique coordinates from ambiguous magnetic signatures.
+Acquisition needs two consistent valid frames. Missing input holds the last position with low confidence for less than 160 ms, then clears it. A serial pause over 500 ms hides the marker and restarts baseline collection.
 
 ## Live tracking interface
+
+<p align="center">
+  <img src="assets/screenshots/live-tracking.png" width="420" alt="Actual documented Tkinter interface showing the recorded trajectory, low confidence, sensor ADC readings and estimated position">
+</p>
+
+*Actual documented hardware-session screenshot, extracted from the sanitized poster and also present in the report. Device path remains redacted.*
 
 ```bash
 python app.py live --port /dev/ttyACM0 \
@@ -141,9 +133,9 @@ python app.py live --port /dev/ttyACM0 \
   --filter ema --show-raw --log-csv tracking.csv
 ```
 
-The example selects the calibration used in the submitted experiment documentation. `data/calibration/calibration_final.json` is the latest separately named calibration in the V4 folder; its baseline differs, so the report's accuracy figures must not be attributed to that file. Select it explicitly only when it matches the physical setup. See [data provenance](data/README.md).
+This selects the report calibration. The later `calibration_final.json` has a different baseline; the report’s accuracy figures do not apply to it. Select profiles explicitly to match your setup; see [data provenance](data/README.md).
 
-At startup, remove the magnet for **three uninterrupted seconds**. The application collects a temporary baseline only when readings remain close to the stored baseline and stable; the calibration file is not rewritten. The view shows the plate, sensor positions, filtered marker, optional blue raw-position ring, channel values, confidence and tracking status. CSV logging records every processed serial frame independently of GUI redraws, including Arduino timestamps, four ADC channels, raw and filtered coordinates, confidence and state. Logging does not provide independent reference coordinates.
+Remove the magnet for **three uninterrupted seconds** at startup. The temporary baseline requires stable readings close to the stored baseline and never rewrites the calibration. The GUI shows filtered position, an optional blue raw-position ring, ADC channels, confidence and tracking state. CSV logging records each processed serial frame independently of redraws, with timestamps and both position outputs; it contains no independent reference coordinates.
 
 For a hardware-free GUI demonstration:
 
@@ -151,11 +143,13 @@ For a hardware-free GUI demonstration:
 python app.py demo
 ```
 
-Synthetic mode is explicitly labeled in the application and does not demonstrate physical accuracy.
+![Synthetic demo replay showing the true synthetic path, raw KNN output and missing detections; not a hardware recording](assets/demo/synthetic-demo.gif)
+
+**Synthetic only:** 500 unchanged headless-demo inputs and raw KNN outputs, rendered as a plot. This is not a Tkinter/hardware recording or latency test. Playback speed is illustrative; acceptance fails as detailed below.
 
 ## Measured prototype results
 
-The following are **reported real-hardware results** from the submitted [report, page 2](docs/report.pdf) and [A3 poster](docs/poster.pdf), after changing the magnet and adding the wooden plate. The documents remain in their original Turkish, with personal identifiers and local paths removed. No new physical tests were performed for this release preparation.
+These **reported hardware results** come from the submitted [report, page 2](docs/report.pdf) and [A3 poster](docs/poster.pdf), after changing the magnet and adding the wooden plate. The privacy-sanitized documents remain in Turkish. No new physical tests were performed.
 
 The magnet-free baseline was approximately **488, 494, 491 and 492.02 ADC**. At the four sensor centers, rounded audit errors were **0.0, 0.1, 0.0 and 0.0 mm**. These centers are also calibration locations; this is not evidence of 0.1 mm accuracy throughout the workspace.
 
@@ -167,7 +161,7 @@ The magnet-free baseline was approximately **488, 494, 491 and 492.02 ADC**. At 
 | `(+30, −30)` | 2.90 | 8.02 |
 | **Mean across these four targets** | **11.93** | **4.69** |
 
-Here, error is the distance between a stationary interval's mean estimated coordinate and its target. These four manually identified stationary intervals are a small evaluation set, not a uniform workspace survey. The maximum RMS position fluctuation among the four stationary intervals was **1.31 mm**; RMS fluctuation measures spread around the mean, not target accuracy. The revised setup was worse at `(+30,−30)`.
+Error is the distance from each stationary interval’s mean estimate to its target. Four manually identified intervals do not constitute a workspace survey. Maximum RMS fluctuation was **1.31 mm** (spread around the mean, not accuracy). The revised setup was worse at `(+30,−30)`.
 
 A **70.24 s** free-motion recording gave:
 
@@ -177,9 +171,13 @@ A **70.24 s** free-motion recording gave:
 | Consecutive changes >20 mm | 142 | 0 |
 | Consecutive changes >10 mm | 229 | 113 |
 
-**64.7%** of raw estimates had low confidence. No independent true coordinates were recorded during free movement. Reduced jumps demonstrate smoother output and must not be reported as improved absolute tracking accuracy or measured latency. The strongest measured response was approximately **302–306 ADC** at sensor centers versus **12.81 ADC** at the plate center, illustrating strong spatial variation in signal strength.
+**64.7%** of raw estimates had low confidence. Motion had no independent true coordinates: reduced jumps show smoothness, not absolute accuracy or latency. Responses varied strongly: **302–306 ADC** over sensor centers versus **12.81 ADC** at plate center.
 
-The report supplies the four-target results; their exact manually selected time windows are not encoded as machine-readable ground-truth annotations. The retained CSVs preserve evidence without inventing reference labels. `tools/analyze_experiments.py` reproduces free-motion statistics from the stored output columns.
+![Actual 25-point calibration heatmap: strongest absolute channel change in ADC counts at each recorded location](assets/data/calibration-response.svg)
+
+Heatmap cells are `max(abs(delta_adc))` across S1–S4 from `data/calibration/report_5x5.json`. These recorded means are shown without interpolation: **ADC response, not position error or tesla**. The distinct later `calibration_final.json` is not used.
+
+Exact stationary time windows are not encoded as target annotations in the CSVs, so the four-target errors remain attributed to the PDFs. `tools/analyze_experiments.py` reproduces the free-motion statistics from stored output columns.
 
 ## Offline verification and analysis
 
@@ -192,11 +190,11 @@ python tools/analyze_experiments.py
 python app.py demo --headless
 ```
 
-The prepared tree passes **42 existing offline regression tests** using historical calibration fixtures and mocked/synthetic serial inputs. Only test-data paths were adjusted; runtime firmware, estimator, filter and UI code were copied unchanged from V4. The checks cover parsing, geometry/orientation, calibration workflows, recorded-data replay, filtering, acquisition/loss and startup baseline logic. Passing regression tests does not certify the latest calibration or hardware accuracy.
+The initial release passed **42 offline regression tests** using historical fixtures, mocks and synthetic inputs. Runtime code and tests are unchanged by this documentation update; passing regressions does not certify hardware accuracy.
 
-The headless dipole simulation **fails its own acceptance criterion**: **435/500 detections**, mean error **24.06 mm**, RMS error **24.44 mm**, maximum error **34.12 mm**, and **65 missed detections**. The command currently prints `FAIL` while returning exit code 0; inspect the reported result. The fixed dipole model is synthetic and does not model the actual magnet sufficiently to validate the prototype. Calibration replay, leave-one-out checks and injected ADC noise from the benchmark tools are also offline analyses, separate from the measured results above. See [verification details](docs/verification.md).
+The headless dipole simulation **fails its own acceptance criterion**: **435/500 detections**, mean error **24.06 mm**, RMS error **24.44 mm**, maximum error **34.12 mm**, and **65 missed detections**. The command prints `FAIL` and exits with code **1**. The fixed dipole model cannot validate the actual magnet. Benchmark replay, leave-one-out checks and injected ADC noise are also offline analyses, separate from hardware results. See [verification details](docs/verification.md).
 
-Firmware compilation for `arduino:avr:uno` succeeded: **2,286 bytes flash**, **196 bytes static SRAM**. Compilation does not replace upload, electrical checks or physical validation.
+Firmware compiled for `arduino:avr:uno` with CLI 1.6.0 / AVR Boards 1.8.8: **2,286 bytes flash**, **196 bytes static SRAM**. Upload/electrical validation was not performed.
 
 ## Technical limitations
 
@@ -216,7 +214,11 @@ MagTrack-Uno/
 ├── magtrack.py                    # Frame parsing, calibration, KNN, synthetic model
 ├── temporal_tracker.py            # Baseline, continuity, EMA/median and CSV logging
 ├── firmware/magnetic_tracker_uno/ # Arduino Uno sketch
-├── assets/prototype.png           # Actual prototype, original resolution
+├── assets/                        # Original prototype photo + documented visuals
+│   ├── diagrams/                  # Architecture, wiring and plate geometry (SVG)
+│   ├── screenshots/               # Extracted real interface capture
+│   ├── data/                      # Real-calibration response heatmap
+│   └── demo/                      # Explicitly synthetic animation
 ├── data/
 │   ├── calibration/               # Final file and documented regression/report fixtures
 │   └── experiments/               # Only recordings needed for evidence or regression
@@ -229,13 +231,10 @@ MagTrack-Uno/
 
 ## Developers and academic supervision
 
-**Developers:** Mustafa Serdar Sökmen and Abdullah Kerem Temel
-
-**Academic Advisor:** Prof. Dr. Mehmet Barış Tabakçıoğlu
-
-**Institution:** Bursa Technical University, Electrical and Electronics Engineering
-
-**Course:** EEM0207 — Electromagnetic Fields
+- **Developers:** Mustafa Serdar Sökmen and Abdullah Kerem Temel
+- **Academic Advisor:** Prof. Dr. Mehmet Barış Tabakçıoğlu
+- **Institution:** Bursa Technical University, Electrical and Electronics Engineering
+- **Course:** EEM0207 — Electromagnetic Fields
 
 ## License
 

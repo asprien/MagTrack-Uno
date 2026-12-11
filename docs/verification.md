@@ -50,7 +50,7 @@ The basic tracker configuration is retained for diagnostics. Live mode enables c
 python app.py demo --headless
 ```
 
-The unchanged demo prints **FAIL**: **435/500** detections, mean **24.06 mm**, RMS **24.44 mm**, max **34.12 mm**, **65** undetected samples. It currently returns process exit code **0**, so the printed acceptance result matters. The fixed dipole model uses a synthetic 22 mm height; this is not a measured prototype gap. Passing unit tests only confirms their stated regression criteria; it does not override this failed synthetic acceptance test.
+The unchanged demo prints **FAIL**: **435/500** detections, mean **24.06 mm**, RMS **24.44 mm**, max **34.12 mm**, **65** undetected samples. It prints `FAIL` and returns process exit code **1**. The fixed dipole model uses a synthetic 22 mm height; this is not a measured prototype gap. Passing unit tests only confirms their stated regression criteria; it does not override this failed synthetic acceptance test.
 
 ## Stored hardware recording check
 

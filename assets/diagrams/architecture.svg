@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650" role="img" aria-labelledby="title desc">
+<title id="title">MagTrack Uno system architecture</title><desc id="desc">Magnet field to four analog Hall sensors to Arduino ADC and USB serial to Python baseline subtraction, normalized three-neighbor KNN, confidence and continuity plus EMA, then Tkinter display and CSV. Calibration JSON provides signatures to KNN.</desc>
+<rect width="1100" height="650" rx="20" fill="#f7f9fc"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#52667a"/></marker></defs>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#142d47">
+<text x="45" y="52" font-size="30" fill="#142d47" text-anchor="start" font-weight="bold" >From magnetic field to position</text>
+<text x="45" y="87" font-size="19" fill="#52667a" text-anchor="start" font-weight="normal" >Acquisition on Arduino  ·  Estimation and tracking on the computer</text>
+<rect x="45" y="140" width="220" height="125" rx="12" fill="white" stroke="#087f8c" stroke-width="2"/>
+<text x="155.0" y="175" font-size="21" fill="#142d47" text-anchor="middle" font-weight="bold" >Magnetic field</text>
+<text x="155.0" y="206" font-size="17" fill="#52667a" text-anchor="middle" font-weight="normal" >Same magnet, height</text>
+<text x="155.0" y="230" font-size="17" fill="#52667a" text-anchor="middle" font-weight="normal" >and pole orientation</text>
+<rect x="330" y="140" width="260" height="125" rx="12" fill="white" stroke="#087f8c" stroke-width="2"/>
+<text x="460.0" y="175" font-size="21" fill="#142d47" text-anchor="middle" font-weight="bold" >4 × SS49E</text>
+<text x="460.0" y="206" font-size="17" fill="#52667a" text-anchor="middle" font-weight="normal" >Local analog response</text>
+<text x="460.0" y="230" font-size="17" fill="#52667a" text-anchor="middle" font-weight="normal" >S1–S4 → A0–A3</text>
+<rect x="655" y="140" width="400" height="125" rx="12" fill="white" stroke="#087f8c" stroke-width="2"/>
+<text x="855.0" y="175" font-size="21" fill="#142d47" text-anchor="middle" font-weight="bold" >Arduino Uno</text>
+<text x="855.0" y="206" font-size="17" fill="#52667a" text-anchor="middle" font-weight="normal" >10-bit ADC · 8-sample averages</text>
+<text x="855.0" y="230" font-size="17" fill="#52667a" text-anchor="middle" font-weight="normal" >USB CSV · 115200 baud · ~50 Hz</text>
+<line x1="265" y1="202" x2="330" y2="202" stroke="#52667a" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="590" y1="202" x2="655" y2="202" stroke="#52667a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="655" y="330" width="400" height="125" rx="12" fill="white" stroke="#142d47" stroke-width="2"/>
+<text x="855.0" y="365" font-size="21" fill="#142d47" text-anchor="middle" font-weight="bold" >Python: raw position</text>
+<text x="855.0" y="396" font-size="17" fill="#52667a" text-anchor="middle" font-weight="normal" >Baseline subtraction + scaling</text>
+<text x="855.0" y="420" font-size="17" fill="#52667a" text-anchor="middle" font-weight="normal" >3-neighbor KNN + confidence</text>
+<line x1="855" y1="265" x2="855" y2="330" stroke="#52667a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="330" y="330" width="260" height="125" rx="12" fill="white" stroke="#142d47" stroke-width="2"/>
+<text x="460.0" y="365" font-size="21" fill="#142d47" text-anchor="middle" font-weight="bold" >Continuity + EMA</text>
+<text x="460.0" y="396" font-size="17" fill="#52667a" text-anchor="middle" font-weight="normal" >Ambiguity handling</text>
+<text x="460.0" y="420" font-size="17" fill="#52667a" text-anchor="middle" font-weight="normal" >Motion-adaptive gain</text>
+<line x1="655" y1="392" x2="590" y2="392" stroke="#52667a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="45" y="330" width="220" height="125" rx="12" fill="white" stroke="#142d47" stroke-width="2"/>
+<text x="155.0" y="365" font-size="21" fill="#142d47" text-anchor="middle" font-weight="bold" >Live view + CSV</text>
+<text x="155.0" y="396" font-size="17" fill="#52667a" text-anchor="middle" font-weight="normal" >Raw / filtered positions</text>
+<text x="155.0" y="420" font-size="17" fill="#52667a" text-anchor="middle" font-weight="normal" >Confidence + state</text>
+<line x1="330" y1="392" x2="265" y2="392" stroke="#52667a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="655" y="520" width="400" height="90" rx="12" fill="white" stroke="#142d47" stroke-width="2"/>
+<text x="855.0" y="555" font-size="21" fill="#142d47" text-anchor="middle" font-weight="bold" >Calibration JSON</text>
+<text x="855.0" y="586" font-size="17" fill="#52667a" text-anchor="middle" font-weight="normal" >25 signatures + coordinates + baseline</text>
+<line x1="855" y1="520" x2="855" y2="455" stroke="#52667a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="45" y="550" font-size="19" fill="#52667a" text-anchor="start" font-weight="normal" >Calibration is setup-specific.</text>
+<text x="45" y="583" font-size="18" fill="#52667a" text-anchor="start" font-weight="normal" >Smoothness does not establish accuracy.</text>
+<text x="1070" y="633" font-size="16" fill="#52667a" text-anchor="end" font-weight="normal" >Nominal acquisition settings; no measured end-to-end latency claim.</text>
+</g></svg>

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1010" viewBox="0 0 1100 1010" role="img" aria-labelledby="title desc">
+<title id="title">Arduino Uno and four Hall sensor connections</title><desc id="desc">S1 output to A0, S2 to A1, S3 to A2, S4 to A3. All Hall sensors share Uno 5 V and GND. One 150 nanofarad capacitor connects across each sensor VCC and GND.</desc>
+<rect width="1100" height="1010" rx="20" fill="#f7f9fc"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#52667a"/></marker></defs>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#142d47">
+<text x="45" y="53" font-size="30" fill="#142d47" text-anchor="start" font-weight="bold" >Four-channel Hall sensor wiring</text>
+<text x="45" y="87" font-size="18" fill="#52667a" text-anchor="start" font-weight="normal" >Logical connections  ·  Package lead order must be checked for the actual part</text>
+<rect x="60" y="145" width="220" height="745" rx="12" fill="#eaf1f8" stroke="#142d47" stroke-width="2"/>
+<text x="170" y="125" font-size="18" fill="#52667a" text-anchor="middle" font-weight="normal" >USB → computer</text>
+<text x="170" y="533" font-size="23" fill="#142d47" text-anchor="middle" font-weight="bold" >ARDUINO</text>
+<text x="170" y="565" font-size="23" fill="#142d47" text-anchor="middle" font-weight="bold" >UNO R3</text>
+<text x="245" y="193" font-size="18" fill="#b73838" text-anchor="end" font-weight="normal" >5 V</text>
+<line x1="280" y1="187" x2="380" y2="187" stroke="#b73838" stroke-width="3" />
+<text x="380" y="172" font-size="18" fill="#b73838" text-anchor="middle" font-weight="normal" >+5 V</text>
+<circle cx="280" cy="187" r="4" fill="#b73838"/>
+<text x="245" y="854" font-size="18" fill="#52667a" text-anchor="end" font-weight="normal" >GND</text>
+<line x1="280" y1="848" x2="380" y2="848" stroke="#52667a" stroke-width="3" />
+<line x1="380" y1="848" x2="380" y2="864" stroke="#52667a" stroke-width="2" />
+<line x1="366" y1="864" x2="394" y2="864" stroke="#52667a" stroke-width="2" />
+<line x1="371" y1="870" x2="389" y2="870" stroke="#52667a" stroke-width="2" />
+<line x1="376" y1="876" x2="384" y2="876" stroke="#52667a" stroke-width="2" />
+<text x="245" y="277" font-size="20" fill="#245aa0" text-anchor="end" font-weight="normal" >A0</text>
+<circle cx="280" cy="270" r="4" fill="#245aa0"/>
+<line x1="280" y1="270" x2="560" y2="270" stroke="#245aa0" stroke-width="3" marker-start="url(#arrow)"/>
+<text x="420" y="255" font-size="17" fill="#245aa0" text-anchor="middle" font-weight="normal" >S1 OUT → A0</text>
+<rect x="560" y="235" width="180" height="70" rx="12" fill="white" stroke="#087f8c" stroke-width="2"/>
+<text x="602" y="267" font-size="21" fill="#142d47" text-anchor="start" font-weight="bold" >S1</text>
+<text x="603" y="292" font-size="17" fill="#52667a" text-anchor="start" font-weight="normal" >SS49E</text>
+<line x1="650" y1="210" x2="650" y2="235" stroke="#b73838" stroke-width="3" />
+<line x1="650" y1="210" x2="870" y2="210" stroke="#b73838" stroke-width="3" />
+<text x="650" y="198" font-size="17" fill="#b73838" text-anchor="start" font-weight="normal" >+5 V (VCC)</text>
+<circle cx="650" cy="210" r="4" fill="#b73838"/>
+<line x1="650" y1="305" x2="650" y2="330" stroke="#52667a" stroke-width="3" />
+<line x1="650" y1="330" x2="930" y2="330" stroke="#52667a" stroke-width="3" />
+<circle cx="650" cy="330" r="4" fill="#52667a"/>
+<line x1="930" y1="330" x2="930" y2="340" stroke="#52667a" stroke-width="2" />
+<line x1="916" y1="340" x2="944" y2="340" stroke="#52667a" stroke-width="2" />
+<line x1="921" y1="346" x2="939" y2="346" stroke="#52667a" stroke-width="2" />
+<line x1="926" y1="352" x2="934" y2="352" stroke="#52667a" stroke-width="2" />
+<text x="951" y="340" font-size="16" fill="#52667a" text-anchor="start" font-weight="normal" >GND</text>
+<line x1="870" y1="210" x2="870" y2="262" stroke="#b73838" stroke-width="3" />
+<line x1="850" y1="262" x2="890" y2="262" stroke="#142d47" stroke-width="3" />
+<line x1="850" y1="278" x2="890" y2="278" stroke="#142d47" stroke-width="3" />
+<line x1="870" y1="278" x2="870" y2="330" stroke="#52667a" stroke-width="3" />
+<circle cx="870" cy="330" r="4" fill="#52667a"/>
+<text x="912" y="267" font-size="19" fill="#142d47" text-anchor="start" font-weight="bold" >C1</text>
+<text x="912" y="294" font-size="18" fill="#142d47" text-anchor="start" font-weight="normal" >150 nF</text>
+<text x="245" y="447" font-size="20" fill="#245aa0" text-anchor="end" font-weight="normal" >A1</text>
+<circle cx="280" cy="440" r="4" fill="#245aa0"/>
+<line x1="280" y1="440" x2="560" y2="440" stroke="#245aa0" stroke-width="3" marker-start="url(#arrow)"/>
+<text x="420" y="425" font-size="17" fill="#245aa0" text-anchor="middle" font-weight="normal" >S2 OUT → A1</text>
+<rect x="560" y="405" width="180" height="70" rx="12" fill="white" stroke="#087f8c" stroke-width="2"/>
+<text x="602" y="437" font-size="21" fill="#142d47" text-anchor="start" font-weight="bold" >S2</text>
+<text x="603" y="462" font-size="17" fill="#52667a" text-anchor="start" font-weight="normal" >SS49E</text>
+<line x1="650" y1="380" x2="650" y2="405" stroke="#b73838" stroke-width="3" />
+<line x1="650" y1="380" x2="870" y2="380" stroke="#b73838" stroke-width="3" />
+<text x="650" y="368" font-size="17" fill="#b73838" text-anchor="start" font-weight="normal" >+5 V (VCC)</text>
+<circle cx="650" cy="380" r="4" fill="#b73838"/>
+<line x1="650" y1="475" x2="650" y2="500" stroke="#52667a" stroke-width="3" />
+<line x1="650" y1="500" x2="930" y2="500" stroke="#52667a" stroke-width="3" />
+<circle cx="650" cy="500" r="4" fill="#52667a"/>
+<line x1="930" y1="500" x2="930" y2="510" stroke="#52667a" stroke-width="2" />
+<line x1="916" y1="510" x2="944" y2="510" stroke="#52667a" stroke-width="2" />
+<line x1="921" y1="516" x2="939" y2="516" stroke="#52667a" stroke-width="2" />
+<line x1="926" y1="522" x2="934" y2="522" stroke="#52667a" stroke-width="2" />
+<text x="951" y="510" font-size="16" fill="#52667a" text-anchor="start" font-weight="normal" >GND</text>
+<line x1="870" y1="380" x2="870" y2="432" stroke="#b73838" stroke-width="3" />
+<line x1="850" y1="432" x2="890" y2="432" stroke="#142d47" stroke-width="3" />
+<line x1="850" y1="448" x2="890" y2="448" stroke="#142d47" stroke-width="3" />
+<line x1="870" y1="448" x2="870" y2="500" stroke="#52667a" stroke-width="3" />
+<circle cx="870" cy="500" r="4" fill="#52667a"/>
+<text x="912" y="437" font-size="19" fill="#142d47" text-anchor="start" font-weight="bold" >C2</text>
+<text x="912" y="464" font-size="18" fill="#142d47" text-anchor="start" font-weight="normal" >150 nF</text>
+<text x="245" y="617" font-size="20" fill="#245aa0" text-anchor="end" font-weight="normal" >A2</text>
+<circle cx="280" cy="610" r="4" fill="#245aa0"/>
+<line x1="280" y1="610" x2="560" y2="610" stroke="#245aa0" stroke-width="3" marker-start="url(#arrow)"/>
+<text x="420" y="595" font-size="17" fill="#245aa0" text-anchor="middle" font-weight="normal" >S3 OUT → A2</text>
+<rect x="560" y="575" width="180" height="70" rx="12" fill="white" stroke="#087f8c" stroke-width="2"/>
+<text x="602" y="607" font-size="21" fill="#142d47" text-anchor="start" font-weight="bold" >S3</text>
+<text x="603" y="632" font-size="17" fill="#52667a" text-anchor="start" font-weight="normal" >SS49E</text>
+<line x1="650" y1="550" x2="650" y2="575" stroke="#b73838" stroke-width="3" />
+<line x1="650" y1="550" x2="870" y2="550" stroke="#b73838" stroke-width="3" />
+<text x="650" y="538" font-size="17" fill="#b73838" text-anchor="start" font-weight="normal" >+5 V (VCC)</text>
+<circle cx="650" cy="550" r="4" fill="#b73838"/>
+<line x1="650" y1="645" x2="650" y2="670" stroke="#52667a" stroke-width="3" />
+<line x1="650" y1="670" x2="930" y2="670" stroke="#52667a" stroke-width="3" />
+<circle cx="650" cy="670" r="4" fill="#52667a"/>
+<line x1="930" y1="670" x2="930" y2="680" stroke="#52667a" stroke-width="2" />
+<line x1="916" y1="680" x2="944" y2="680" stroke="#52667a" stroke-width="2" />
+<line x1="921" y1="686" x2="939" y2="686" stroke="#52667a" stroke-width="2" />
+<line x1="926" y1="692" x2="934" y2="692" stroke="#52667a" stroke-width="2" />
+<text x="951" y="680" font-size="16" fill="#52667a" text-anchor="start" font-weight="normal" >GND</text>
+<line x1="870" y1="550" x2="870" y2="602" stroke="#b73838" stroke-width="3" />
+<line x1="850" y1="602" x2="890" y2="602" stroke="#142d47" stroke-width="3" />
+<line x1="850" y1="618" x2="890" y2="618" stroke="#142d47" stroke-width="3" />
+<line x1="870" y1="618" x2="870" y2="670" stroke="#52667a" stroke-width="3" />
+<circle cx="870" cy="670" r="4" fill="#52667a"/>
+<text x="912" y="607" font-size="19" fill="#142d47" text-anchor="start" font-weight="bold" >C3</text>
+<text x="912" y="634" font-size="18" fill="#142d47" text-anchor="start" font-weight="normal" >150 nF</text>
+<text x="245" y="787" font-size="20" fill="#245aa0" text-anchor="end" font-weight="normal" >A3</text>
+<circle cx="280" cy="780" r="4" fill="#245aa0"/>
+<line x1="280" y1="780" x2="560" y2="780" stroke="#245aa0" stroke-width="3" marker-start="url(#arrow)"/>
+<text x="420" y="765" font-size="17" fill="#245aa0" text-anchor="middle" font-weight="normal" >S4 OUT → A3</text>
+<rect x="560" y="745" width="180" height="70" rx="12" fill="white" stroke="#087f8c" stroke-width="2"/>
+<text x="602" y="777" font-size="21" fill="#142d47" text-anchor="start" font-weight="bold" >S4</text>
+<text x="603" y="802" font-size="17" fill="#52667a" text-anchor="start" font-weight="normal" >SS49E</text>
+<line x1="650" y1="720" x2="650" y2="745" stroke="#b73838" stroke-width="3" />
+<line x1="650" y1="720" x2="870" y2="720" stroke="#b73838" stroke-width="3" />
+<text x="650" y="708" font-size="17" fill="#b73838" text-anchor="start" font-weight="normal" >+5 V (VCC)</text>
+<circle cx="650" cy="720" r="4" fill="#b73838"/>
+<line x1="650" y1="815" x2="650" y2="840" stroke="#52667a" stroke-width="3" />
+<line x1="650" y1="840" x2="930" y2="840" stroke="#52667a" stroke-width="3" />
+<circle cx="650" cy="840" r="4" fill="#52667a"/>
+<line x1="930" y1="840" x2="930" y2="850" stroke="#52667a" stroke-width="2" />
+<line x1="916" y1="850" x2="944" y2="850" stroke="#52667a" stroke-width="2" />
+<line x1="921" y1="856" x2="939" y2="856" stroke="#52667a" stroke-width="2" />
+<line x1="926" y1="862" x2="934" y2="862" stroke="#52667a" stroke-width="2" />
+<text x="951" y="850" font-size="16" fill="#52667a" text-anchor="start" font-weight="normal" >GND</text>
+<line x1="870" y1="720" x2="870" y2="772" stroke="#b73838" stroke-width="3" />
+<line x1="850" y1="772" x2="890" y2="772" stroke="#142d47" stroke-width="3" />
+<line x1="850" y1="788" x2="890" y2="788" stroke="#142d47" stroke-width="3" />
+<line x1="870" y1="788" x2="870" y2="840" stroke="#52667a" stroke-width="3" />
+<circle cx="870" cy="840" r="4" fill="#52667a"/>
+<text x="912" y="777" font-size="19" fill="#142d47" text-anchor="start" font-weight="bold" >C4</text>
+<text x="912" y="804" font-size="18" fill="#142d47" text-anchor="start" font-weight="normal" >150 nF</text>
+<text x="45" y="941" font-size="19" fill="#52667a" text-anchor="start" font-weight="normal" >Repeated +5 V and GND labels denote the same shared supply nets.</text>
+<text x="45" y="974" font-size="18" fill="#52667a" text-anchor="start" font-weight="normal" >C1–C4: supply decoupling across VCC–GND, one capacitor near each sensor.</text>
+</g></svg>
