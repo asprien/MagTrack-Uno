@@ -1,6 +1,6 @@
-# MagTrack Uno v1.0.0 — prepared release notes
+# MagTrack Uno v1.0.0
 
-First public-release candidate for the completed EEM0207 university prototype at Bursa Technical University.
+First public release for the completed EEM0207 university prototype at Bursa Technical University.
 
 - Arduino Uno firmware for four SS49E analog Hall-effect sensors at nominal 50 Hz.
 - Python calibration, three-neighbor KNN estimation, adaptive EMA/continuity tracking, Tkinter interface and frame-level CSV logging.
@@ -13,4 +13,4 @@ Measured source results: mean error 4.69 mm across four stationary targets; maxi
 
 Known limitations include weak/ambiguous signatures, calibration-specific behavior, filtering lag, Turkish UI prompts and unspecified calibration height. See README and verification record.
 
-Publication and MIT licensing are pending confirmation from both developers. These notes describe a candidate, not an existing GitHub Release.
+Licensed under MIT with both developers’ approval.

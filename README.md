@@ -2,7 +2,7 @@
 
 Real-time 2D magnetic position tracking using Arduino Uno, four analog Hall-effect sensors, calibration-based position estimation and adaptive EMA filtering.
 
-Developed at **Bursa Technical University, Electrical and Electronics Engineering**, for **EEM0207 — Electromagnetic Fields**. The completed university project was submitted with its physical prototype. This repository prepares the final available V4 software for the first public release, **v1.0.0**.
+Developed at **Bursa Technical University, Electrical and Electronics Engineering**, for **EEM0207 — Electromagnetic Fields**. The completed university project was submitted with its physical prototype. This repository packages the final available V4 software as **v1.0.0**.
 
 ![The actual MagTrack Uno prototype: Arduino Uno, breadboard and wooden tracking plate](assets/prototype.png)
 
@@ -237,6 +237,6 @@ MagTrack-Uno/
 
 **Course:** EEM0207 — Electromagnetic Fields
 
-## Licensing and publication status
+## License
 
-MIT licensing requires confirmation from **both developers**. No license has been added and public publication is pending that confirmation. Until a license is granted, this preparation does not grant open-source reuse permissions.
+Released under the [MIT License](LICENSE), with both developers’ approval. Copyright © 2026 Mustafa Serdar Sökmen and Abdullah Kerem Temel.
